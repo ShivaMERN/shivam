@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact Me</title>
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: #f8f8f8;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+    }
+    .contact-section {
+        display: flex;
+        background: white;
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        max-width: 900px;
+        width: 100%;
+    }
+    .photo-side {
+        flex: 1;
+        background: #ddd;
+        position: relative;
+    }
+    .photo-side img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+    .form-side {
+        flex: 1;
+        padding: 40px;
+        background: #fff;
+    }
+    .form-side h2 {
+        margin-bottom: 20px;
+        color: #333;
+    }
+    .form-side label {
+        display: block;
+        margin: 10px 0 5px;
+        font-weight: bold;
+    }
+    .form-side input, .form-side textarea {
+        width: 100%;
+        padding: 10px;
+        margin-bottom: 15px;
+        border-radius: 8px;
+        border: 1px solid #ccc;
+        font-size: 14px;
+    }
+    .form-side button {
+        background: #ff6a3d;
+        color: white;
+        border: none;
+        padding: 12px;
+        font-size: 16px;
+        border-radius: 8px;
+        cursor: pointer;
+        width: 100%;
+    }
+    .form-side button:hover {
+        background: #e2592d;
+    }
+</style>
+</head>
+<body>
+
+<div class="contact-section">
+    <div class="photo-side">
+        <img src="profile.jpg" alt="My Photo">
+    </div>
+    <div class="form-side">
+        <h2>Contact Me</h2>
+        <form>
+            <label>Name</label>
+            <input type="text" placeholder="Enter your name">
+
+            <label>Email</label>
+            <input type="email" placeholder="Enter your email">
+
+            <label>Message</label>
+            <textarea rows="5" placeholder="Enter your message"></textarea>
+
+            <button type="submit">Send Message</button>
+        </form>
+    </div>
+</div>
+
+</body>
+</html>
