@@ -4,6 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>About Hygienic Veg</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js"></script>
   <style>
     
 * {
@@ -220,14 +222,19 @@ footer {
 <body>
 
 <header>
-  <div class="logo">HYGIENIC VEG</div>
-  <nav>
+  <a href="index.html" class="logo">HYGIENIC VEG</a>
+  <nav id="nav">
     <a href="index.html">Home</a>
     <a href="products.html">Products</a>
     <a href="about.html" class="active">About</a>
     <a href="contact.html">Contact</a>
     <a href="seasonal-calendar.html">seasonal-calendar</a>
   </nav>
+  <div class="hamburger" onclick="toggleMenu()">
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
 </header>
 
 <section class="about-hero">
@@ -329,5 +336,5 @@ Let every bite remind you — this is how vegetables are meant to be: fresh from
   </div>
 </footer>
 
-</body>
+<!-- Remove the farm-info section -->
 </html>

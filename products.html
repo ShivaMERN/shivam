@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Products - Hygienic Veg</title>
     <link rel="stylesheet" href="style.css">
+    <script src="script.js"></script>
     <style>
         .products-header {
             position: relative;
@@ -56,6 +57,56 @@
             padding: 50px;
             max-width: 1200px;
             margin: 0 auto;
+        }
+
+        @media (max-width: 768px) {
+            .products-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 15px;
+                padding: 20px 15px;
+            }
+            
+            .product-box {
+                padding: 15px;
+            }
+            
+            .product-image {
+                height: 120px;
+            }
+            
+            .product-name {
+                font-size: 1.1rem;
+            }
+            
+            .details-btn {
+                padding: 8px 16px;
+                font-size: 0.9rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .products-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 10px;
+                padding: 15px 10px;
+            }
+            
+            .product-box {
+                padding: 10px;
+            }
+            
+            .product-image {
+                height: 100px;
+            }
+            
+            .product-name {
+                font-size: 1rem;
+            }
+            
+            .details-btn {
+                padding: 6px 12px;
+                font-size: 0.8rem;
+            }
         }
 
         .product-box {
@@ -133,14 +184,19 @@
 </head>
 <body>
     <header>
-        <div class="logo">HYGIENIC VEG</div>
-        <nav>
+        <a href="index.html" class="logo">HYGIENIC VEG</a>
+        <nav id="nav">
             <a href="index.html">Home</a>
             <a href="products.html" class="active">Products</a>
             <a href="about.html">About</a>
             <a href="contact.html">Contact</a>
             <a href="seasonal-calendar.html">seasonal-calendar</a>
         </nav>
+        <div class="hamburger" onclick="toggleMenu()">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
     </header>
 
     <section class="products-header">

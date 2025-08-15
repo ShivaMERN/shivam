@@ -1,0 +1,405 @@
+<!-- Special Responsive Weather Box with Location Detection -->
+<div class="weather-box-container">
+    <div class="weather-box" id="special-weather-box">
+        <div class="weather-header">
+            <div class="location-info">
+                <h3 id="city-name">Loading location...</h3>
+                <p id="country-name"></p>
+            </div>
+            <div class="weather-icon" id="weather-icon">☀️</div>
+        </div>
+        <div class="weather-details">
+            <div class="temp-display">
+                <span id="temp-value">--</span>°C
+            </div>
+            <div class="weather-info">
+                <span id="weather-desc">Loading...</span>
+            </div>
+            <div class="additional-info">
+                <span id="wind-info">Wind: -- km/h</span>
+                <span id="rain-info">Rain: -- mm</span>
+            </div>
+        </div>
+        <div class="loading" id="loading-location" style="display: none;">
+            <div class="spinner"></div>
+            <p>Detecting your location...</p>
+        </div>
+        <div class="error-message" id="location-error" style="display: none;">
+            <p>Unable to access your location. Using default location.</p>
+            <button onclick="retryLocation()">Retry</button>
+        </div>
+    </div>
+</div>
+
+<style>
+.weather-box-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 2rem;
+    margin: 2rem auto;
+    max-width: 400px;
+}
+
+.weather-box {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 20px;
+    padding: 2rem;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    transition: all 0.3s ease;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    min-height: 200px;
+}
+
+.weather-box::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    z-index: 1;
+}
+
+.weather-box:hover {
+    transform: translateY(-5px) scale(1.02);
+    box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+}
+
+.weather-box:hover::before {
+    opacity: 1;
+}
+
+.weather-box > * {
+    position: relative;
+    z-index: 2;
+}
+
+.weather-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 1rem;
+}
+
+.location-info h3 {
+    color: white;
+    margin: 0;
+    font-size: 1.5rem;
+}
+
+.location-info p {
+    color: rgba(255,255,255,0.8);
+    margin: 0.2rem 0 0 0;
+    font-size: 0.9rem;
+}
+
+.weather-icon {
+    font-size: 2rem;
+    animation: float 3s ease-in-out infinite;
+}
+
+.temp-display {
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: white;
+    margin: 1rem 0;
+}
+
+.weather-info {
+    color: white;
+    font-size: 1.2rem;
+    margin-bottom: 0.5rem;
+}
+
+.additional-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    color: rgba(255,255,255,0.9);
+}
+
+.loading {
+    text-align: center;
+    color: white;
+}
+
+.spinner {
+    border: 3px solid rgba(255,255,255,0.3);
+    border-top: 3px solid white;
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    animation: spin 1s linear infinite;
+    margin: 0 auto 1rem;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.error-message {
+    text-align: center;
+    color: white;
+}
+
+.error-message button {
+    background: rgba(255,255,255,0.2);
+    border: 1px solid white;
+    color: white;
+    padding: 0.5rem 1rem;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-top: 1rem;
+}
+
+.error-message button:hover {
+    background: rgba(255,255,255,0.3);
+}
+
+@keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+    100% { transform: translateY(0px); }
+}
+
+@media (max-width: 768px) {
+    .weather-box {
+        padding: 1.5rem;
+        margin: 1rem;
+    }
+    
+    .temp-display {
+        font-size: 2rem;
+    }
+    
+    .location-info h3 {
+        font-size: 1.2rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .weather-box {
+        padding: 1rem;
+        margin: 0.5rem;
+    }
+    
+    .temp-display {
+        font-size: 1.5rem;
+    }
+}
+</style>
+
+<script>
+// Enhanced weather box functionality with location detection
+function initWeatherBox() {
+    const cityNameEl = document.getElementById('city-name');
+    const countryNameEl = document.getElementById('country-name');
+    const weatherIcon = document.getElementById('weather-icon');
+    const tempValue = document.getElementById('temp-value');
+    const weatherDesc = document.getElementById('weather-desc');
+    const windInfo = document.getElementById('wind-info');
+    const rainInfo = document.getElementById('rain-info');
+    const loadingLocation = document.getElementById('loading-location');
+    const locationError = document.getElementById('location-error');
+
+    // Get user's location and weather
+    getUserLocation();
+
+    function getUserLocation() {
+        showLoading();
+        
+        if (!navigator.geolocation) {
+            showError('Geolocation is not supported by this browser.');
+            return;
+        }
+
+        navigator.geolocation.getCurrentPosition(
+            (position) => {
+                const lat = position.coords.latitude;
+                const lon = position.coords.longitude;
+                getWeatherByCoordinates(lat, lon);
+            },
+            (error) => {
+                console.error('Error getting location:', error);
+                // Fallback to default location (London)
+                getWeatherByCoordinates(51.5074, -0.1278);
+                showError('Using default location. Enable location services for accurate weather.');
+            },
+            {
+                enableHighAccuracy: true,
+                timeout: 10000,
+                maximumAge: 300000
+            }
+        );
+    }
+
+    async function getWeatherByCoordinates(lat, lon) {
+        try {
+            // Get city name from coordinates using reverse geocoding
+            const geoResponse = await fetch(
+                `https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lon}&zoom=10&addressdetails=1`
+            );
+            
+            if (!geoResponse.ok) {
+                throw new Error('Failed to get location data');
+            }
+            
+            const geoData = await geoResponse.json();
+            
+            if (geoData && geoData.address) {
+                const city = geoData.address.city || geoData.address.town || geoData.address.village || 'Unknown';
+                const country = geoData.address.country || 'Unknown';
+                displayLocation(city, country);
+                
+                // Get weather data from Open-Meteo (free API)
+                const weatherResponse = await fetch(
+                    `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current_weather=true&hourly=temperature_2m,relativehumidity_2m,windspeed_10m,precipitation&current_weather=true`
+                );
+                
+                if (!weatherResponse.ok) {
+                    throw new Error('Failed to get weather data');
+                }
+                
+                const weatherData = await weatherResponse.json();
+                displayWeather(weatherData, city);
+            } else {
+                throw new Error('Location not found');
+            }
+        } catch (error) {
+            console.error('Error fetching data:', error);
+            // Fallback to Open-Meteo with default location
+            getWeatherFromOpenMeteo(lat, lon);
+        }
+    }
+
+    async function getWeatherFromOpenMeteo(lat, lon) {
+        try {
+            const response = await fetch(
+                `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current_weather=true&hourly=temperature_2m,relativehumidity_2m,windspeed_10m,precipitation`
+            );
+            
+            if (!response.ok) {
+                throw new Error('Failed to get weather data');
+            }
+            
+            const data = await response.json();
+            
+            // Get city name using reverse geocoding
+            const geoResponse = await fetch(
+                `https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lon}&zoom=10&addressdetails=1`
+            );
+            const geoData = await geoResponse.json();
+            
+            const city = geoData.address?.city || geoData.address?.town || geoData.address?.village || 'Your Location';
+            displayLocation(city, geoData.address?.country || '');
+            displayWeather(data, city);
+            
+        } catch (error) {
+            console.error('Error:', error);
+            // Final fallback
+            cityNameEl.textContent = 'Location';
+            countryNameEl.textContent = 'Weather data unavailable';
+            hideLoading();
+        }
+    }
+
+    function displayLocation(city, country) {
+        cityNameEl.textContent = city;
+        countryNameEl.textContent = country;
+    }
+
+    function displayWeather(data, cityName) {
+        const current = data.current_weather;
+        
+        tempValue.textContent = Math.round(current.temperature);
+        weatherDesc.textContent = getWeatherDescription(current.weathercode);
+        
+        // Update weather icon based on weather code
+        weatherIcon.textContent = getWeatherIcon(current.weathercode);
+        
+        windInfo.textContent = `Wind: ${Math.round(current.windspeed)} km/h`;
+        rainInfo.textContent = `Rain: ${data.hourly.precipitation[0] || 0} mm`;
+        
+        hideLoading();
+    }
+
+    function getWeatherIcon(code) {
+        const icons = {
+            0: '☀️', // Clear sky
+            1: '🌤️', // Mainly clear
+            2: '⛅', // Partly cloudy
+            3: '☁️', // Overcast
+            45: '🌫️', // Fog
+            48: '🌫️', // Depositing fog
+            51: '🌧️', // Light drizzle
+            53: '🌧️', // Moderate drizzle
+            55: '🌧️', // Dense drizzle
+            61: '🌧️', // Slight rain
+            63: '🌧️', // Moderate rain
+            65: '🌧️', // Heavy rain
+            71: '❄️', // Slight snow
+            73: '❄️', // Moderate snow
+            75: '❄️', // Heavy snow
+            95: '⛈️', // Thunderstorm
+            96: '⛈️', // Thunderstorm with hail
+            99: '⛈️'  // Thunderstorm with heavy hail
+        };
+        return icons[code] || '🌤️';
+    }
+
+    function getWeatherDescription(code) {
+        const descriptions = {
+            0: 'Clear sky',
+            1: 'Mainly clear',
+            2: 'Partly cloudy',
+            3: 'Overcast',
+            45: 'Fog',
+            48: 'Depositing fog',
+            51: 'Light drizzle',
+            53: 'Moderate drizzle',
+            55: 'Dense drizzle',
+            61: 'Slight rain',
+            63: 'Moderate rain',
+            65: 'Heavy rain',
+            71: 'Slight snow',
+            73: 'Moderate snow',
+            75: 'Heavy snow',
+            95: 'Thunderstorm',
+            96: 'Thunderstorm with hail',
+            99: 'Thunderstorm with heavy hail'
+        };
+        return descriptions[code] || 'Unknown';
+    }
+
+    function showLoading() {
+        loadingLocation.style.display = 'block';
+        locationError.style.display = 'none';
+    }
+
+    function hideLoading() {
+        loadingLocation.style.display = 'none';
+    }
+
+    function showError(message) {
+        locationError.style.display = 'block';
+        loadingLocation.style.display = 'none';
+    }
+
+    function retryLocation() {
+        locationError.style.display = 'none';
+        getUserLocation();
+    }
+}
+
+// Initialize weather box
+document.addEventListener("DOMContentLoaded", function() {
+    initWeatherBox();
+});
+</script>

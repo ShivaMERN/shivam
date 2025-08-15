@@ -6,6 +6,7 @@
         <title>Hygienic Veg - Fresh Organic Vegetables</title>
         <meta name="description" content="Fresh, organic, and hygienic vegetables directly from farm to your plate.">
         <link rel="stylesheet" href="style.css">
+        <script src="script.js"></script>
     </head>
     <body>
         <header>
@@ -26,26 +27,59 @@
         <section class="hero">
             <div class="hero-text">
                 <h1>Fresh & Hygienic vegetables</h1>
+                <p>Today's Date: <span id="current-date"></span></p>
                 <p>
                     <i>At Hygienic Veg, we bring you fresh, organic, and chemical-free vegetables straight from our farm to your plate. Every leaf, root, and fruit is grown with care, ensuring maximum nutrition and unmatched hygiene. Taste the difference of nature’s purity in every bite.</i>
                 </p>
-                </div>
-                <div class="hero-image">
-                    <video autoplay muted loop playsinline>
-                        <source src="farm-slide.mp4" type="video/mp4">
-                    
-                    </video>
-                </div>
+            </div>
+            <div class="hero-image">
+                <video autoplay muted loop playsinline>
+                    <source src="farm-slide.mp4" type="video/mp4">
+                </video>
+            </div>
         </section>
         <section class="welcome">
+            <!-- Special Weather Box -->
+            <div class="weather-box-container">
+                <div class="weather-box" id="special-weather-box">
+                    <div class="weather-header">
+                        <div class="location-info">
+                            <h3 id="city-name">Loading location...</h3>
+                            <p id="country-name"></p>
+                        </div>
+                        <div class="weather-icon" id="weather-icon">☀️</div>
+                    </div>
+                    <div class="weather-details">
+                        <div class="temp-display">
+                            <span id="temp-value">--</span>°C
+                        </div>
+                        <div class="weather-info">
+                            <span id="weather-desc">Loading...</span>
+                        </div>
+                        <div class="additional-info">
+                            <span id="wind-info">Wind: -- km/h</span>
+                            <span id="rain-info">Rain: -- mm</span>
+                        </div>
+                    </div>
+                    <div class="loading" id="loading-location" style="display: none;">
+                        <div class="spinner"></div>
+                        <p>Detecting your location...</p>
+                    </div>
+                    <div class="error-message" id="location-error" style="display: none;">
+                        <p>Unable to access your location. Using default location (Pune, India).</p>
+                        <button onclick="retryLocation()">Retry</button>
+                    </div>
+                </div>
+            </div>
+            
             <h2><b>Welcome to Hygienic Veg</b></h2>
             <p>
                 Providing fresh, organic and hygienic vegetables directly from the farm to your plate
             </p>
-            <div style="display: flex; justify-content: center; align-items: center; gap: 50px; margin-top: 20px;">
-                <img src="basket.png" alt="Fresh vegetables basket" style="max-width: 200px; border-radius: 10px;">
-                <img src="security-food.png" alt="Fresh vegetables basket" style="max-width: 200px; border-radius: 10px;">
-                <img src="fruits.webp" alt="Fresh vegetables basket" style="max-width: 200px; border-radius: 10px;">
+            <div class="image-gallery">
+                <img src="basket.png" alt="Fresh vegetables basket">
+                <img src="security-food.png" alt="Fresh vegetables basket">
+                <img src="fruits.webp" alt="Fresh vegetables basket">
             </div>
         </section>
         <footer>
